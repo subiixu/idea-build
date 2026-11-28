@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Build</title>
+<link rel="stylesheet" href="idea.css">
+</head>
+<body>
+<!-- Opened without Araniko's script: only this line (06, "Opened outside Araniko"). -->
+<div class="outside" id="outside" hidden>
+  <span data-icon="idea" aria-hidden="true"></span>
+  <div>Open Idea Build in Araniko to use it.</div>
+</div>
+
+<main class="body" id="app" hidden>
+  <div class="col">
+    <nav class="steps" id="steps" aria-label="Steps">
+      <span data-step="describe">Describe</span><span class="chev" data-icon="next" aria-hidden="true"></span>
+      <span data-step="questions">Questions</span><span class="chev" data-icon="next" aria-hidden="true"></span>
+      <span data-step="brief">Brief</span>
+    </nav>
+
+    <!-- 1. Describe (01, 02) -->
+    <section class="step" data-view="describe">
+      <div>
+        <h1>What do you want to build?</h1>
+        <p class="sub">Say it however it comes out. Idea Build asks a few short questions, then writes Nayo a clear brief.</p>
+      </div>
+      <label class="sr" for="idea">Your idea</label>
+      <textarea id="idea" class="ta" spellcheck="true" autocomplete="off"
+        placeholder="For example: people keep asking to split a bill three ways, maybe with percentages. Not sure about the cents."></textarea>
+      <div class="row">
+        <span class="hint" id="saved" hidden><span data-icon="tick" aria-hidden="true"></span>Saved</span>
+        <span class="hint" id="tooLong" hidden>That's a lot. Trim it under 20,000 characters, or split it into two ideas.</span>
+        <span class="sp"></span>
+        <button type="button" class="link" id="skip" disabled>Skip to the brief</button>
+        <button type="button" class="btn ghost" id="next" disabled>Next: a few questions<span data-icon="next" aria-hidden="true"></span></button>
+      </div>
+      <div class="tips" id="tips">
+        <div class="hr"></div>
+        <span class="tips-head">It helps to say</span>
+        <div><span data-icon="tick" aria-hidden="true"></span>Who it's for</div>
+        <div><span data-icon="tick" aria-hidden="true"></span>What done looks like</div>
+        <div><span data-icon="tick" aria-hidden="true"></span>Anything it must not touch</div>
+        <span>Leave any of it out. The questions cover what's missing.</span>
+      </div>
+    </section>
+
+    <!-- 2. Questions (03, 06): ask.js fills #questionsBody. -->
+    <section class="step" data-view="questions" hidden>
+      <div>
+        <h1>A few questions</h1>
+        <p class="sub">Answer what you can, in a few words. Anything you skip is left to Nayo.</p>
+      </div>
+      <div id="questionsBody" aria-live="polite"></div>
+      <div class="row foot">
+        <button type="button" class="btn ghost" id="qBack" data-go="describe"><span data-icon="back" aria-hidden="true"></span>Back</button>
+        <button type="button" class="link" data-act="start-over">Start over</button>
+        <span class="sp"></span>
+        <button type="button" class="btn ghost" id="writeBrief">Write the brief<span data-icon="next" aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <!-- 3. Brief (04, 06): brief.js fills #briefBody. -->
+    <section class="step" data-view="brief" hidden>
+      <div>
+        <h1>Check the brief</h1>
+        <p class="sub">This is what Nayo gets. Change anything before you send it.</p>
+      </div>
+      <div id="briefBody" aria-live="polite"></div>
+      <div class="row foot">
+        <button type="button" class="btn ghost" id="bBack" data-go="describe"><span data-icon="back" aria-hidden="true"></span>Back</button>
+        <button type="button" class="link" data-act="start-over">Start over</button>
+        <span class="sp"></span>
+        <span class="hint" id="sendNote" role="status"></span>
+        <button type="button" class="btn send" id="sendBtn" disabled>Send to Nayo</button>
+      </div>
+    </section>
+
+    <!-- Sent (05): brief.js fills it after a send. Not a step: the draft is gone by then. -->
+    <section class="step" id="sentView" aria-live="polite" hidden></section>
+  </div>
+</main>
+
+<!-- Floating line: "Your idea from earlier is back.", "Cleared. Undo" and other short notices (setStatus). -->
+<div class="line" id="line" role="status" hidden></div>
+
+<script src="icons.js"></script>
+<script src="idea.js"></script>
+<script src="orb-engine.js"></script>
+<script src="ask.js"></script>
+<script src="brief.js"></script>
+</body>
+</html>

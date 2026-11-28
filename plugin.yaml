@@ -1,0 +1,20 @@
+name: idea-build
+title: Idea Build
+summary: Turns a rough idea into a clear brief for Nayo, with a few quick questions.
+author: Araniko team
+version: 0.1.0
+icon: Idea01Icon
+category: planning
+needs:
+  araniko: ">=2.21.0"        # the version that ships araniko.ask
+screens:
+  - id: idea
+    place: project-tab
+    title: Idea Build
+    icon: Idea01Icon
+    entry: screens/idea-build/index.html
+can:
+  send_briefs: true
+  storage: true
+  files: read                # reads the project summary on.md asks Nayo to write
+  ask: true
