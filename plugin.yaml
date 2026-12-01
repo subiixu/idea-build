@@ -2,8 +2,9 @@ name: idea-build
 title: Idea Build
 summary: Turns a rough idea into a clear brief for Nayo, with a few quick questions.
 author: Araniko team
-version: 0.1.0
+version: 0.1.1
 icon: Idea01Icon
+color: "#4f8ff7"
 category: planning
 needs:
   araniko: ">=2.21.0"        # the version that ships araniko.ask
